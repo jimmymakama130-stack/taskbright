@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}My Submissions - TaskBright{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">📤 My Submissions</h2>
+        <p class="text-muted">
+            Track the status of tasks you have submitted.
+        </p>
+    </div>
+
+    {% if submissions %}
+
+        {% for submission in submissions %}
+
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h4 class="fw-bold">
+                            {{ submission.task.title }}
+                        </h4>
+
+                        <p class="text-muted mb-2">
+                            Submitted:
+                            {{ submission.submitted_at.strftime("%d %b %Y, %I:%M %p") }}
+                        </p>
+                    </div>
+
+                    {% if submission.status == "Pending" %}
+                        <span class="badge bg-warning text-dark px-3 py-2">
+                            ⏳ Pending
+                        </span>
+
+                    {% elif submission.status == "Approved" %}
+                        <span class="badge bg-success px-3 py-2">
+                            ✅ Approved
+                        </span>
+
+                    {% else %}
+                        <span class="badge bg-danger px-3 py-2">
+                            ❌ Rejected
+                        </span>
+                    {% endif %}
+                </div>
+
+                <hr>
+
+                {% if submission.status == "Pending" %}
+
+                    <div class="alert alert-warning">
+                        ⏳ Your proof is waiting for the task creator to review it.
+                    </div>
+
+                {% elif submission.status == "Approved" %}
+
+                    <div class="alert alert-success">
+                        <strong>🎉 Submission Approved!</strong>
+                        <br>
+                        Your task reward has been added to your Task Wallet.
+                    </div>
+
+                {% elif submission.status == "Rejected" %}
+
+                    <div class="alert alert-danger">
+                        <strong>❌ Submission Rejected</strong>
+                        <hr>
+                        <strong>Reason:</strong><br>
+                        {{ submission.rejection_reason or "No reason provided." }}
+                    </div>
+
+                    <a href="{{ url_for('submit_proof', task_id=submission.task.id) }}"
+                       class="btn btn-success">
+                        🔄 Resubmit Proof
+                    </a>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body text-center py-5">
+
+                <div style="font-size:60px;">📭</div>
+
+                <h4 class="fw-bold mt-3">
+                    No Submissions Yet
+                </h4>
+
+                <p class="text-muted">
+                    Your submitted task proofs will appear here.
+                </p>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

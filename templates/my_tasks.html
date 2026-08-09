@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}My Tasks - TaskBright{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">📋 My Tasks</h2>
+        <p class="text-muted">
+            Manage your tasks and review worker submissions.
+        </p>
+    </div>
+
+    <div class="alert alert-warning rounded-4">
+        <strong>⚠️ Task Creator Notice</strong>
+        <hr>
+        Review every submission fairly.
+        Do not reject a correct task without a valid reason.
+        Every rejection must include a reason.
+        Repeated unfair or fraudulent rejections may result in
+        warnings, suspension or permanent account ban.
+    </div>
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start gap-3">
+
+                    <div>
+                        <h4 class="fw-bold mb-1">
+                            {{ task.title }}
+                        </h4>
+
+                        <span class="badge bg-success">
+                            {{ task.status }}
+                        </span>
+
+                        <span class="badge bg-light text-dark">
+                            {{ task.task_type }}
+                        </span>
+                    </div>
+
+                    <div class="text-end">
+                        <strong class="text-success">
+                            ₦{{ "%.2f"|format(task.total_cost) }}
+                        </strong>
+                        <br>
+                        <small class="text-muted">Total Cost</small>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row text-center g-3 mb-3">
+
+                    <div class="col-4">
+                        <div class="fw-bold">
+                            {{ task.workers_completed }}
+                        </div>
+                        <small class="text-muted">Completed</small>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="fw-bold">
+                            {{ task.workers_needed }}
+                        </div>
+                        <small class="text-muted">Workers</small>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="fw-bold">
+                            {{ task.workers_needed - task.workers_completed }}
+                        </div>
+                        <small class="text-muted">Remaining</small>
+                    </div>
+
+                </div>
+
+                {% set pending = task.submissions
+                    |selectattr("status", "equalto", "Pending")
+                    |list
+                    |length %}
+
+                {% if pending > 0 %}
+
+                    <div class="alert alert-warning rounded-3">
+                        <strong>⏳ {{ pending }} pending submission(s)</strong>
+                        <br>
+                        Workers are waiting for you to review their proof.
+                    </div>
+
+                {% else %}
+
+                    <div class="alert alert-light rounded-3">
+                        No pending submissions right now.
+                    </div>
+
+                {% endif %}
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a href="{{ url_for('task_submissions', task_id=task.id) }}"
+                       class="btn btn-success fw-bold">
+                        📤 Review Submissions
+                    </a>
+
+                    <a href="{{ url_for('task_details', task_id=task.id) }}"
+                       class="btn btn-outline-success">
+                        👁️ View Task
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body text-center py-5">
+
+                <div style="font-size:65px;">📭</div>
+
+                <h4 class="fw-bold mt-3">
+                    You haven't created any tasks yet
+                </h4>
+
+                <p class="text-muted">
+                    Create your first task and workers will be able
+                    to complete it.
+                </p>
+
+                <a href="{{ url_for('create_task') }}"
+                   class="btn btn-success btn-lg fw-bold">
+                    ➕ Create Your First Task
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

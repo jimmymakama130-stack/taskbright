@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Website Settings{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2 class="mb-4">Website Settings</h2>
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label>Website Name</label>
+                    <input type="text" name="website_name" class="form-control" value="{{ settings.website_name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Activation Fee (₦)</label>
+                    <input type="number" name="activation_fee" class="form-control" value="{{ settings.activation_fee }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Referral Reward (₦)</label>
+                    <input type="number" name="referral_reward" class="form-control" value="{{ settings.referral_reward }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Bank Name</label>
+                    <input type="text" name="bank_name" class="form-control" value="{{ settings.bank_name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Account Name</label>
+                    <input type="text" name="account_name" class="form-control" value="{{ settings.account_name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Account Number</label>
+                    <input type="text" name="account_number" class="form-control" value="{{ settings.account_number }}" required>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Task Min Withdrawal</label>
+                        <input type="number" name="task_min_withdraw" class="form-control" value="{{ settings.task_min_withdraw }}" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Task Max Withdrawal</label>
+                        <input type="number" name="task_max_withdraw" class="form-control" value="{{ settings.task_max_withdraw }}" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Referral Min Withdrawal</label>
+                        <input type="number" name="referral_min_withdraw" class="form-control" value="{{ settings.referral_min_withdraw }}" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Referral Max Withdrawal</label>
+                        <input type="number" name="referral_max_withdraw" class="form-control" value="{{ settings.referral_max_withdraw }}" required>
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+                    <label>WhatsApp Link</label>
+                    <input type="url" name="whatsapp_link" class="form-control" value="{{ settings.whatsapp_link }}">
+                </div>
+
+                <button class="btn btn-success w-100">
+                    Save Settings
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

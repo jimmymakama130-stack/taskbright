@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Withdrawals{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="mb-4 fw-bold">
+        Withdrawal Requests
+    </h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-danger">
+
+                        <tr>
+                            <th>User</th>
+                            <th>Wallet</th>
+                            <th>Amount</th>
+                            <th>Bank</th>
+                            <th>Account Name</th>
+                            <th>Account Number</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for withdrawal in withdrawals %}
+
+                        <tr>
+
+                            <td>{{ withdrawal.user.username }}</td>
+
+                            <td>{{ withdrawal.wallet }}</td>
+
+                            <td>₦{{ withdrawal.amount }}</td>
+
+                            <td>{{ withdrawal.bank }}</td>
+
+                            <td>{{ withdrawal.account_name }}</td>
+
+                            <td>{{ withdrawal.account_number }}</td>
+
+                            <td>
+
+                                {% if withdrawal.status == "Pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif withdrawal.status == "Approved" %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>{{ withdrawal.created_at.strftime("%d %b %Y %I:%M %p") }}</td>
+
+                            <td>
+
+                                {% if withdrawal.status == "Pending" %}
+
+                                <a href="{{ url_for('approve_withdrawal', withdrawal_id=withdrawal.id) }}"
+                                   class="btn btn-success btn-sm">
+                                    Approve
+                                </a>
+
+                                <a href="{{ url_for('reject_withdrawal', withdrawal_id=withdrawal.id) }}"
+                                   class="btn btn-danger btn-sm">
+                                    Reject
+                                </a>
+
+                                {% elif withdrawal.status == "Approved" %}
+
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

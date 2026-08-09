@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction History{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="mb-4">Transaction History</h2>
+
+    {% if transactions %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-success">
+
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Wallet</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for transaction in transactions %}
+
+                <tr>
+
+                    <td>{{ transaction.created_at.strftime("%d %b %Y %I:%M %p") }}</td>
+
+                    <td>{{ transaction.transaction_type }}</td>
+
+                    <td>{{ transaction.wallet }}</td>
+
+                    <td>₦{{ transaction.amount }}</td>
+
+                    <td>{{ transaction.description }}</td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No transactions found.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

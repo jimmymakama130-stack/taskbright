@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Task Submissions{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <a href="{{ url_for('my_tasks') }}"
+           class="btn btn-outline-success btn-sm mb-3">
+            ← Back to My Tasks
+        </a>
+
+        <h2 class="fw-bold">📤 {{ task.title }}</h2>
+
+        <p class="text-muted mb-0">
+            Review proof submitted by workers.
+        </p>
+    </div>
+
+    {% if submissions %}
+
+    <div class="row g-3">
+
+        {% for submission in submissions %}
+
+        <div class="col-12">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+
+                        <div>
+                            <h5 class="fw-bold mb-1">
+                                👤 {{ submission.worker.username }}
+                            </h5>
+
+                            <small class="text-muted">
+                                Username used:
+                                <strong>{{ submission.task_username }}</strong>
+                            </small>
+                        </div>
+
+                        {% if submission.status == "Pending" %}
+
+                            <span class="badge bg-warning text-dark px-3 py-2">
+                                ⏳ Pending
+                            </span>
+
+                        {% elif submission.status == "Approved" %}
+
+                            <span class="badge bg-success px-3 py-2">
+                                ✅ Approved
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger px-3 py-2">
+                                ❌ Rejected
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <strong>📸 Proof Screenshot</strong>
+
+                        <div class="mt-2">
+
+                            {% if submission.screenshot %}
+
+                                <a href="{{ url_for('static', filename='uploads/task_submissions/' + submission.screenshot) }}"
+                                   target="_blank"
+                                   class="btn btn-outline-primary">
+                                    👁️ View Screenshot
+                                </a>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    No screenshot uploaded.
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="small text-muted mb-3">
+                        Submitted:
+                        {{ submission.submitted_at.strftime("%d %b %Y, %I:%M %p") }}
+                    </div>
+
+                    {% if submission.status == "Pending" %}
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <a href="{{ url_for('approve_submission', submission_id=submission.id) }}"
+                           class="btn btn-success fw-bold">
+                            ✅ Approve
+                        </a>
+
+                        <a href="{{ url_for('reject_submission', submission_id=submission.id) }}"
+                           class="btn btn-danger fw-bold">
+                            ❌ Reject
+                        </a>
+
+                    </div>
+
+                    {% elif submission.status == "Rejected" %}
+
+                        <div class="alert alert-danger mb-0">
+                            <strong>Rejection Reason:</strong><br>
+                            {{ submission.rejection_reason or "No reason provided." }}
+                        </div>
+
+                    {% elif submission.status == "Approved" %}
+
+                        <div class="alert alert-success mb-0">
+                            ✅ This submission has been approved and the worker has been credited.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body text-center py-5">
+
+            <div style="font-size:60px;">📭</div>
+
+            <h4 class="fw-bold mt-3">
+                No submissions yet
+            </h4>
+
+            <p class="text-muted mb-0">
+                Worker submissions for this task will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

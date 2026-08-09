@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Task Details - TaskBright{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-body p-4">
+
+                <span class="badge bg-success mb-3">Telegram Bot</span>
+
+                <h2 class="fw-bold">
+                    Join Telegram Channel
+                </h2>
+
+                <p class="text-muted">
+                    Created by <strong>Username</strong>
+                </p>
+
+                <hr>
+
+                <h5 class="text-success">Task Instructions</h5>
+
+                <p>
+                    1. Open the task link.<br>
+                    2. Join the Telegram channel.<br>
+                    3. Stay in the channel for at least 5 minutes.<br>
+                    4. Take a clear screenshot showing that you joined.<br>
+                    5. Submit the screenshot as proof.
+                </p>
+
+                <div class="alert alert-info">
+                    <strong>Reward:</strong> ₦35
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Worker Notice</strong><br><br>
+
+                    Complete this task exactly as instructed.
+                    Do not upload fake, edited, copied or unrelated screenshots.
+
+                    False submissions may result in account suspension or permanent ban.
+                </div>
+
+                <a href="#" class="btn btn-primary btn-lg">
+                    Open Task Link
+                </a>
+
+                <a href="/submit_proof" class="btn btn-success btn-lg">
+                    Submit Proof
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

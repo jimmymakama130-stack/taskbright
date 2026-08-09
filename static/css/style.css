@@ -1,0 +1,31 @@
+body{
+    background:#f5f7fa;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.navbar-brand{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.btn-success{
+    border-radius:10px;
+}
+
+footer{
+    margin-top:80px;
+}
+
+.shadow-sm{
+    box-shadow:0 4px 12px rgba(0,0,0,.08)!important;
+}

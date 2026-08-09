@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Activation Requests{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold mb-4">
+        Activation Requests
+    </h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-success">
+
+                        <tr>
+                            <th>User</th>
+                            <th>Amount</th>
+                            <th>Screenshot</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for activation in activations %}
+
+                        <tr>
+
+                            <td>{{ activation.user.username }}</td>
+
+                            <td>₦{{ activation.amount }}</td>
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for('static', filename='uploads/deposits/' + activation.screenshot) }}"
+                                    target="_blank"
+                                    class="btn btn-sm btn-primary">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                            <td>
+
+                                {% if activation.status == "Pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif activation.status == "Approved" %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ activation.created_at.strftime("%d %b %Y") }}
+
+                            </td>
+
+                            <td>
+
+                                {% if activation.status == "Pending" %}
+
+                                <a
+                                    href="{{ url_for('approve_activation', activation_id=activation.id) }}"
+                                    class="btn btn-success btn-sm">
+
+                                    Approve
+
+                                </a>
+
+                                {% else %}
+
+                                —
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

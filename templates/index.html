@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBright — Earn. Complete. Grow.</title><style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f5f8f6;
+        color: #14251c;
+        line-height: 1.6;
+    }
+
+    .navbar {
+        background: #073b2a;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 18px rgba(0,0,0,.12);
+    }
+
+    .logo {
+        color: white;
+        font-size: 24px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .logo span {
+        color: #65e6a7;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .nav-btn {
+        text-decoration: none;
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .login {
+        color: white;
+        border: 1px solid rgba(255,255,255,.3);
+    }
+
+    .register {
+        background: #65e6a7;
+        color: #063323;
+    }
+
+    .hero {
+        background: linear-gradient(145deg, #073b2a, #0b6245);
+        color: white;
+        padding: 65px 22px 80px;
+        text-align: center;
+        border-radius: 0 0 35px 35px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: rgba(101,230,167,.15);
+        color: #8affc1;
+        border: 1px solid rgba(138,255,193,.25);
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 62px);
+        line-height: 1.05;
+        margin-bottom: 18px;
+        font-weight: 900;
+    }
+
+    .hero h1 span {
+        color: #65e6a7;
+    }
+
+    .hero p {
+        max-width: 650px;
+        margin: auto;
+        color: #d9eee4;
+        font-size: 17px;
+    }
+
+    .hero-actions {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        display: inline-block;
+        text-decoration: none;
+        padding: 14px 24px;
+        border-radius: 13px;
+        font-weight: 800;
+        font-size: 15px;
+    }
+
+    .primary-btn {
+        background: #65e6a7;
+        color: #063323;
+        box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    }
+
+    .secondary-btn {
+        color: white;
+        border: 1px solid rgba(255,255,255,.35);
+    }
+
+    .stats {
+        max-width: 1000px;
+        margin: -35px auto 0;
+        padding: 0 18px;
+        position: relative;
+    }
+
+    .stats-grid {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 12px 35px rgba(20,50,35,.12);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: hidden;
+    }
+
+    .stat {
+        padding: 22px 10px;
+        text-align: center;
+        border-right: 1px solid #e8efeb;
+    }
+
+    .stat:last-child {
+        border-right: none;
+    }
+
+    .stat strong {
+        display: block;
+        color: #087548;
+        font-size: 24px;
+        font-weight: 900;
+    }
+
+    .stat span {
+        color: #718078;
+        font-size: 12px;
+    }
+
+    .section {
+        max-width: 1050px;
+        margin: auto;
+        padding: 70px 20px 20px;
+    }
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .section-heading p {
+        color: #6d7c74;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid #e5eee9;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(20,50,35,.05);
+    }
+
+    .icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: #e9faf2;
+        font-size: 23px;
+        margin-bottom: 16px;
+    }
+
+    .card h3 {
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .card p {
+        color: #718078;
+        font-size: 14px;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .step {
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+    .number {
+        width: 45px;
+        height: 45px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        background: #073b2a;
+        color: #65e6a7;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+    }
+
+    .cta {
+        margin: 65px 20px;
+        background: linear-gradient(135deg, #073b2a, #0a6044);
+        color: white;
+        border-radius: 25px;
+        padding: 45px 22px;
+        text-align: center;
+    }
+
+    .cta h2 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .cta p {
+        color: #d4ebe0;
+        margin-bottom: 24px;
+    }
+
+    footer {
+        background: #052b20;
+        color: #aac5b8;
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 13px;
+    }
+
+    footer strong {
+        color: white;
+    }
+
+    @media (max-width: 700px) {
+        .navbar {
+            padding: 14px;
+        }
+
+        .logo {
+            font-size: 21px;
+        }
+
+        .nav-btn {
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .hero {
+            padding: 55px 18px 70px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+        }
+
+        .hero p {
+            font-size: 15px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .stat {
+            padding: 18px 5px;
+        }
+
+        .stat strong {
+            font-size: 19px;
+        }
+
+        .features,
+        .steps {
+            grid-template-columns: 1fr;
+        }
+
+        .section {
+            padding-top: 55px;
+        }
+
+        .cta {
+            margin: 45px 15px;
+        }
+    }
+</style>
+
+</head><body><nav class="navbar">
+    <a href="{{ url_for('index') }}" class="logo">
+        Task<span>Bright</span>
+    </a><div class="nav-buttons">
+    <a href="{{ url_for('login') }}" class="nav-btn login">Login</a>
+    <a href="{{ url_for('register') }}" class="nav-btn register">Join Now</a>
+</div>
+
+</nav><section class="hero">
+    <div class="badge">✨ A smarter way to earn online</div><h1>
+    Complete Tasks.<br>
+    <span>Earn More.</span>
+</h1>
+
+<p>
+    Join TaskBright, complete simple online tasks,
+    build your earnings and grow your balance from your phone.
+</p>
+
+<div class="hero-actions">
+    <a href="{{ url_for('register') }}" class="primary-btn">
+        Get Started Free →
+    </a>
+
+    <a href="{{ url_for('login') }}" class="secondary-btn">
+        I Already Have an Account
+    </a>
+</div>
+
+</section><section class="stats">
+    <div class="stats-grid">
+        <div class="stat">
+            <strong>₦</strong>
+            <span>Earn From Tasks</span>
+        </div>    <div class="stat">
+        <strong>24/7</strong>
+        <span>Access Platform</span>
+    </div>
+
+    <div class="stat">
+        <strong>⚡</strong>
+        <span>Simple & Fast</span>
+    </div>
+</div>
+
+</section><section class="section">
+    <div class="section-heading">
+        <h2>Why TaskBright?</h2>
+        <p>Everything you need to start earning from simple tasks.</p>
+    </div><div class="features">
+
+    <div class="card">
+        <div class="icon">💰</div>
+        <h3>Earn From Tasks</h3>
+        <p>
+            Complete available tasks and receive rewards
+            directly into your Task Earnings balance.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📱</div>
+        <h3>Built For Mobile</h3>
+        <p>
+            Use TaskBright comfortably from your Android
+            or any modern mobile browser.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎁</div>
+        <h3>Referral Rewards</h3>
+        <p>
+            Invite people using your referral code and
+            earn rewards when they qualify.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Secure Account</h3>
+        <p>
+            Your account and earnings are protected with
+            secure login and password protection.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📊</div>
+        <h3>Track Your Earnings</h3>
+        <p>
+            Easily monitor your balances, tasks,
+            transactions and withdrawal requests.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Start Today</h3>
+        <p>
+            Create your account and explore available
+            opportunities on TaskBright.
+        </p>
+    </div>
+
+</div>
+
+</section><section class="section">
+    <div class="section-heading">
+        <h2>How It Works</h2>
+        <p>Getting started takes only a few simple steps.</p>
+    </div><div class="steps">
+
+    <div class="step">
+        <div class="number">1</div>
+        <h3>Create Account</h3>
+        <p>Register your TaskBright account in minutes.</p>
+    </div>
+
+    <div class="step">
+        <div class="number">2</div>
+        <h3>Complete Tasks</h3>
+        <p>Choose available tasks and submit your proof.</p>
+    </div>
+
+    <div class="step">
+        <div class="number">3</div>
+        <h3>Receive Rewards</h3>
+        <p>Approved tasks add earnings to your account.</p>
+    </div>
+
+</div>
+
+</section><section class="cta">
+    <h2>Ready to get started? 🚀</h2>
+    <p>Create your TaskBright account and start exploring tasks today.</p><a href="{{ url_for('register') }}" class="primary-btn">
+    Create My Account
+</a>
+
+</section><footer>
+    <p>
+        <strong>TaskBright</strong> — Earn. Complete. Grow.
+    </p><p style="margin-top:8px;">
+    © {{ CURRENT_YEAR }} TaskBright. All rights reserved.
+</p>
+
+</footer></body>
+</html>

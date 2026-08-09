@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="mb-4 fw-bold">
+        Notifications
+    </h2>
+
+    {% if unread_count > 0 %}
+
+    <div class="alert alert-info">
+        You had <strong>{{ unread_count }}</strong> unread notification(s). They have now been marked as read.
+    </div>
+
+    {% endif %}
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+        <div class="card shadow mb-3">
+
+            <div class="card-body">
+
+                <h5>{{ notification.title }}</h5>
+
+                <p>{{ notification.message }}</p>
+
+                <small class="text-muted">
+                    {{ notification.created_at.strftime("%d %b %Y %I:%M %p") }}
+                </small>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-secondary">
+            You don't have any notifications yet.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

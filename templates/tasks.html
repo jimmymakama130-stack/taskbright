@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Available Tasks{% endblock %}
+
+{% block content %}
+
+<div class="container py-3">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <p class="text-success fw-bold mb-1">TASKBRIGHT</p>
+            <h2 class="fw-bold mb-1">🎯 Available Tasks</h2>
+            <p class="text-muted mb-0">Complete tasks and earn money.</p>
+        </div>
+        <div class="rounded-circle bg-success text-white p-3 shadow-sm">
+            💰
+        </div>
+    </div>
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+        <div class="card border-0 shadow-sm mb-4 overflow-hidden">
+
+            <!-- Task header -->
+            <div class="bg-success text-white p-3">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+                        <span class="badge bg-light text-success mb-2">
+                            {{ task.task_type }}
+                        </span>
+
+                        <h4 class="fw-bold mb-0">
+                            {{ task.title }}
+                        </h4>
+                    </div>
+
+                    <div class="text-end">
+                        <small class="d-block opacity-75">
+                            EARN
+                        </small>
+
+                        <strong class="fs-4">
+                            ₦{{ "%.2f"|format(task.worker_reward) }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <small class="text-muted fw-semibold">
+                        TASK DESCRIPTION
+                    </small>
+
+                    <p class="mt-1 mb-0">
+                        {{ task.description }}
+                    </p>
+                </div>
+
+                <!-- Progress -->
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-1">
+                        <small class="text-muted">
+                            Workers completed
+                        </small>
+
+                        <small class="fw-bold">
+                            {{ task.workers_completed }}/{{ task.workers_needed }}
+                        </small>
+                    </div>
+
+                    <div class="progress" style="height: 9px;">
+                        <div
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            style="width: {{ ((task.workers_completed / task.workers_needed) * 100) if task.workers_needed else 0 }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-grid gap-2">
+
+                    <a
+                        href="{{ task.task_link }}"
+                        target="_blank"
+                        class="btn btn-outline-success py-2 fw-bold">
+
+                        🔗 Open Task
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('submit_proof', task_id=task.id) }}"
+                        class="btn btn-success py-2 fw-bold">
+
+                        📤 Submit Proof & Earn ₦{{ "%.2f"|format(task.worker_reward) }}
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+
+                <div class="fs-1 mb-3">
+                    🎯
+                </div>
+
+                <h4 class="fw-bold">
+                    No Tasks Available
+                </h4>
+
+                <p class="text-muted mb-0">
+                    New tasks will appear here when they become available.
+                </p>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

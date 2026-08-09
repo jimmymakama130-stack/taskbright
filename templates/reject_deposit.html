@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Reject Deposit{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">Reject Deposit</h3>
+
+            <p>
+                <strong>User:</strong>
+                {{ deposit.user.username }}
+            </p>
+
+            <p>
+                <strong>Amount:</strong>
+                ₦{{ deposit.amount }}
+            </p>
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Rejection Reason
+                    </label>
+
+                    <textarea
+                        name="reason"
+                        class="form-control"
+                        rows="5"
+                        required></textarea>
+
+                </div>
+
+                <button
+                    class="btn btn-danger">
+
+                    Reject Deposit
+
+                </button>
+
+                <a
+                    href="{{ url_for('admin_deposits') }}"
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

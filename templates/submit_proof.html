@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Proof{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2 class="mb-4">Submit Task Proof</h2>
+
+            <h5>{{ task.title }}</h5>
+
+            <p>
+                <strong>Reward:</strong>
+                ₦{{ task.worker_reward }}
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Username Used for the Task
+                    </label>
+
+                    <input
+                        type="text"
+                        name="task_username"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Screenshot Proof
+                    </label>
+
+                    <input
+                        type="file"
+                        name="screenshot"
+                        class="form-control"
+                        accept=".png,.jpg,.jpeg,.webp"
+                        required>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Note (Optional)
+                    </label>
+
+                    <textarea
+                        name="note"
+                        class="form-control"
+                        rows="4"></textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success w-100">
+
+                    Submit Proof
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

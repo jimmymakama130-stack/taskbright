@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+
+{% block title %}Create Task — TaskBright{% endblock %}
+
+{% block content %}
+
+<style>
+    .create-wrap {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .create-hero {
+        background: linear-gradient(135deg, #063a29, #087548);
+        color: white;
+        border-radius: 24px;
+        padding: 28px 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+
+    .create-hero h1 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .create-hero p {
+        margin: 0;
+        color: #d8f5e7;
+    }
+
+    .balance-card {
+        background: #ffffff;
+        border: 0;
+        border-radius: 20px;
+        padding: 18px;
+        margin-bottom: 18px;
+        box-shadow: 0 7px 22px rgba(0,0,0,.07);
+    }
+
+    .balance-label {
+        color: #6c757d;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .balance-value {
+        color: #087548;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .form-card {
+        background: white;
+        border: 0;
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    }
+
+    .form-label {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 13px;
+        padding: 12px 14px;
+        border: 1px solid #dce5e0;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #087548;
+        box-shadow: 0 0 0 3px rgba(8,117,72,.12);
+    }
+
+    .cost-box {
+        background: linear-gradient(135deg, #e8fff3, #f5fff9);
+        border: 1px solid #b9efd2;
+        border-radius: 18px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .cost-label {
+        color: #4d6b5b;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .cost-value {
+        color: #087548;
+        font-size: 32px;
+        font-weight: 900;
+    }
+
+    .notice {
+        background: #fff8e6;
+        border: 1px solid #ffe1a6;
+        color: #765400;
+        border-radius: 14px;
+        padding: 13px 15px;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .create-btn {
+        border: 0;
+        border-radius: 14px;
+        padding: 14px;
+        font-size: 17px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #087548, #063a29);
+        color: white;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .create-btn:hover {
+        opacity: .94;
+        color: white;
+    }
+</style><div class="container py-4">
+    <div class="create-wrap">    <div class="create-hero">
+        <h1>🚀 Create a Task</h1>
+        <p>Create a task and let workers complete it for you.</p>
+    </div>
+
+    <div class="balance-card">
+        <div class="balance-label">YOUR DEPOSIT BALANCE</div>
+        <div class="balance-value">
+            ₦{{ "%.2f"|format(current_user.deposit_balance or 0) }}
+        </div>
+    </div>
+
+    <div class="notice">
+        💡 Minimum workers is <strong>5</strong>. Your total cost is calculated automatically.
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST">
+
+            <div class="mb-4">
+                <label class="form-label">Task Type</label>
+
+                <select
+                    name="task_type"
+                    id="taskType"
+                    class="form-select"
+                    required>
+
+                    <option value="">Select a task type</option>
+
+                    <option value="Telegram Bot">Telegram Bot — ₦60 / worker</option>
+
+                    <option value="WhatsApp Group / Telegram">
+                        WhatsApp Group / Telegram — ₦14 / worker
+                    </option>
+
+                    <option value="Custom Task">
+                        Custom Task — ₦90 / worker
+                    </option>
+
+                    <option value="App Install and Register">
+                        App Install and Register — ₦90 / worker
+                    </option>
+
+                    <option value="YouTube Subscribers">
+                        YouTube Subscribers — ₦20 / worker
+                    </option>
+
+                    <option value="Facebook Followers">
+                        Facebook Followers — ₦14 / worker
+                    </option>
+
+                    <option value="Website Signups">
+                        Website Signups — ₦35 / worker
+                    </option>
+
+                    <option value="Instagram Followers">
+                        Instagram Followers — ₦13 / worker
+                    </option>
+
+                    <option value="TikTok Followers">
+                        TikTok Followers — ₦13 / worker
+                    </option>
+
+                    <option value="Facebook, TikTok, Instagram and YouTube Likes">
+                        Facebook, TikTok, Instagram and YouTube Likes — ₦10 / worker
+                    </option>
+
+                    <option value="Facebook, TikTok, Instagram and YouTube Comments">
+                        Facebook, TikTok, Instagram and YouTube Comments — ₦13 / worker
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Task Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    placeholder="Enter a clear task title"
+                    required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Description</label>
+
+                <textarea
+                    name="description"
+                    class="form-control"
+                    rows="5"
+                    placeholder="Explain exactly what workers should do..."
+                    required></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Task Link</label>
+
+                <input
+                    type="url"
+                    name="task_link"
+                    class="form-control"
+                    placeholder="https://..."
+                    required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Number of Workers</label>
+
+                <input
+                    type="number"
+                    name="workers_needed"
+                    id="workers"
+                    min="5"
+                    value="5"
+                    class="form-control"
+                    required>
+
+                <small class="text-muted">
+                    Minimum: 5 workers
+                </small>
+            </div>
+
+            <div class="cost-box">
+                <div class="cost-label">
+                    TOTAL COST
+                </div>
+
+                <div class="cost-value" id="totalCost">
+                    ₦0.00
+                </div>
+
+                <small class="text-muted">
+                    This is the amount that will be deducted from your Deposit Balance.
+                </small>
+            </div>
+
+            <button
+                type="submit"
+                class="create-btn">
+                🚀 Create Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div><script>
+    const prices = {
+        "Telegram Bot": 60,
+        "WhatsApp Group / Telegram": 14,
+        "Custom Task": 90,
+        "App Install and Register": 90,
+        "YouTube Subscribers": 20,
+        "Facebook Followers": 14,
+        "Website Signups": 35,
+        "Instagram Followers": 13,
+        "TikTok Followers": 13,
+        "Facebook, TikTok, Instagram and YouTube Likes": 10,
+        "Facebook, TikTok, Instagram and YouTube Comments": 13
+    };
+
+    const taskType = document.getElementById("taskType");
+    const workers = document.getElementById("workers");
+    const totalCost = document.getElementById("totalCost");
+
+    function calculateTotal() {
+        const price = prices[taskType.value] || 0;
+        const workerCount = parseInt(workers.value) || 0;
+
+        const total = price * workerCount;
+
+        totalCost.textContent =
+            "₦" + total.toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+    }
+
+    taskType.addEventListener("change", calculateTotal);
+    workers.addEventListener("input", calculateTotal);
+
+    calculateTotal();
+</script>{% endblock %}

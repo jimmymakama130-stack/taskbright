@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Activate Account - TaskBright{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <div class="bg-success text-white text-center p-4">
+                    <div style="font-size:50px;">⚡</div>
+                    <h2 class="fw-bold mb-1">Activate Account</h2>
+                    <p class="mb-0">Unlock access to TaskBright tasks</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 text-center">
+
+                    <p class="text-muted mb-2">
+                        Activation Fee
+                    </p>
+
+                    <h1 class="fw-bold text-success mb-4">
+                        ₦{{ "{:,.0f}".format(activation_fee) }}
+                    </h1>
+
+                    <div class="alert alert-info rounded-4 text-start">
+                        <strong>ℹ️ How it works</strong>
+                        <hr>
+                        The activation fee will be deducted directly
+                        from your Deposit Balance.
+                    </div>
+
+                    <div class="alert alert-warning rounded-4 text-start">
+                        <strong>⚠️ Important</strong><br>
+                        You must have enough money in your Deposit Balance
+                        before activating your account.
+                    </div>
+
+                    <form method="POST">
+                        <button type="submit"
+                                class="btn btn-success btn-lg w-100 fw-bold rounded-3">
+                            ⚡ Activate Account
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

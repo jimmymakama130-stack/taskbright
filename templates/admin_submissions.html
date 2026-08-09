@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Submissions - TaskBright{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">📤 Task Submissions</h2>
+        <p class="text-muted">Review submissions from workers.</p>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+            {% if submissions %}
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-success">
+                        <tr>
+                            <th>Worker</th>
+                            <th>Task</th>
+                            <th>Task Creator</th>
+                            <th>Screenshot</th>
+                            <th>Status</th>
+                            <th>Rejection Reason</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for submission in submissions %}
+
+                    <tr>
+
+                        <td>
+                            {{ submission.worker.username }}
+                        </td>
+
+                        <td>
+                            {{ submission.task.title }}
+                        </td>
+
+                        <td>
+                            {{ submission.task.creator.username }}
+                        </td>
+
+                        <td>
+                            {% if submission.screenshot %}
+                                <a href="{{ url_for('static', filename='uploads/submissions/' ~ submission.screenshot) }}"
+                                   target="_blank"
+                                   class="btn btn-sm btn-outline-success">
+                                    View Screenshot
+                                </a>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if submission.status == "Approved" %}
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+                            {% elif submission.status == "Rejected" %}
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ submission.rejection_reason or "—" }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+                <div style="font-size:60px;">📭</div>
+
+                <h4 class="fw-bold mt-3">
+                    No Task Submissions Yet
+                </h4>
+
+                <p class="text-muted">
+                    Worker submissions will appear here when they submit tasks.
+                </p>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

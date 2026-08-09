@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — TaskBright</title><style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(145deg, #063a29, #0b6748);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 25px 15px;
+        color: #17251e;
+    }
+
+    .wrapper {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .brand {
+        text-align: center;
+        color: white;
+        margin-bottom: 22px;
+    }
+
+    .brand a {
+        color: white;
+        text-decoration: none;
+        font-size: 31px;
+        font-weight: 900;
+    }
+
+    .brand span {
+        color: #65e6a7;
+    }
+
+    .brand p {
+        margin-top: 5px;
+        color: #d2eee1;
+        font-size: 14px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 24px;
+        padding: 32px 25px;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, .22);
+    }
+
+    .welcome {
+        text-align: center;
+        margin-bottom: 27px;
+    }
+
+    .login-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 15px;
+        border-radius: 20px;
+        background: #e9faf2;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+        color: #10261b;
+        margin-bottom: 5px;
+    }
+
+    .welcome p {
+        color: #78857e;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 13px;
+        font-weight: 800;
+        color: #26362e;
+    }
+
+    .input-wrap {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 17px;
+        pointer-events: none;
+    }
+
+    input {
+        width: 100%;
+        border: 1px solid #dce6e0;
+        background: #f8faf9;
+        border-radius: 12px;
+        padding: 14px 14px 14px 43px;
+        outline: none;
+        font-size: 15px;
+        color: #17251e;
+        transition: .2s;
+    }
+
+    input:focus {
+        border-color: #20a86c;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(32,168,108,.10);
+    }
+
+    .password-input {
+        padding-right: 45px;
+    }
+
+    .toggle {
+        position: absolute;
+        right: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 17px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        border: none;
+        border-radius: 13px;
+        padding: 14px;
+        background: #087548;
+        color: white;
+        font-size: 15px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(8,117,72,.22);
+        margin-top: 5px;
+    }
+
+    .submit-btn:hover {
+        background: #075f3a;
+    }
+
+    .security {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        color: #7a8880;
+        font-size: 12px;
+        margin-top: 18px;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 22px;
+        color: #728078;
+        font-size: 13px;
+    }
+
+    .register-link a {
+        color: #087548;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .back {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        color: #d3eee1;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .flash {
+        padding: 11px 13px;
+        border-radius: 10px;
+        margin-bottom: 17px;
+        background: #fff1f1;
+        color: #a52626;
+        font-size: 13px;
+    }
+
+    @media (max-width: 430px) {
+        .card {
+            padding: 27px 19px;
+        }
+
+        .brand a {
+            font-size: 28px;
+        }
+    }
+</style>
+
+</head><body><div class="wrapper"><div class="brand">
+    <a href="{{ url_for('index') }}">
+        Task<span>Bright</span>
+    </a>
+    <p>Welcome back 👋</p>
+</div>
+
+<div class="card">
+
+    <div class="welcome">
+        <div class="login-icon">🔐</div>
+        <h1>Welcome Back</h1>
+        <p>Login to continue to your TaskBright account</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Gmail Address</label>
+
+            <div class="input-wrap">
+                <span class="input-icon">📧</span>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+
+            <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+
+                <input
+                    id="password"
+                    class="password-input"
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button
+                    type="button"
+                    class="toggle"
+                    onclick="togglePassword()"
+                >👁️</button>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Login to TaskBright →
+        </button>
+
+    </form>
+
+    <div class="security">
+        🛡️ <span>Your account information is protected</span>
+    </div>
+
+    <div class="register-link">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Create one</a>
+    </div>
+
+</div>
+
+<a href="{{ url_for('index') }}" class="back">
+    ← Back to TaskBright
+</a>
+
+</div><script>
+function togglePassword() {
+    const input = document.getElementById("password");
+    const button = document.querySelector(".toggle");
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "🙈";
+    } else {
+        input.type = "password";
+        button.textContent = "👁️";
+    }
+}
+</script></body>
+</html>

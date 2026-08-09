@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - TaskBright{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="p-4 mb-4 rounded-4 text-white"
+         style="background:linear-gradient(135deg,#063a29,#087548);">
+
+        <small>TaskBright Administration</small>
+
+        <h1 class="fw-bold mt-2">
+            🛡️ Admin Dashboard
+        </h1>
+
+        <p class="mb-0">
+            Manage users, deposits, tasks, submissions and withdrawals.
+        </p>
+
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-6 col-lg-4">
+            <a href="{{ url_for('admin_users') }}"
+               class="text-decoration-none">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div style="font-size:35px;">👥</div>
+                        <h5 class="fw-bold mt-3">Manage Users</h5>
+                        <p class="text-muted mb-0">
+                            View and manage users.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <a href="{{ url_for('admin_deposits') }}"
+               class="text-decoration-none">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div style="font-size:35px;">💰</div>
+                        <h5 class="fw-bold mt-3">Deposits</h5>
+                        <p class="text-muted mb-0">
+                            Approve or reject deposits.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <a href="{{ url_for('admin_submissions') }}"
+               class="text-decoration-none">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div style="font-size:35px;">📤</div>
+                        <h5 class="fw-bold mt-3">Submissions</h5>
+                        <p class="text-muted mb-0">
+                            Review task submissions.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <a href="{{ url_for('admin_withdrawals') }}"
+               class="text-decoration-none">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div style="font-size:35px;">💸</div>
+                        <h5 class="fw-bold mt-3">Withdrawals</h5>
+                        <p class="text-muted mb-0">
+                            Manage withdrawal requests.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <a href="{{ url_for('admin_statistics') }}"
+               class="text-decoration-none">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div style="font-size:35px;">📊</div>
+                        <h5 class="fw-bold mt-3">Statistics</h5>
+                        <p class="text-muted mb-0">
+                            View platform statistics.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <a href="{{ url_for('admin_settings') }}"
+               class="text-decoration-none">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div style="font-size:35px;">⚙️</div>
+                        <h5 class="fw-bold mt-3">Settings</h5>
+                        <p class="text-muted mb-0">
+                            Manage website settings.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-outline-success rounded-3">
+            ← Back to User Dashboard
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

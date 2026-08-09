@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Referrals - TaskBright{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-lg-12">
+
+        <h2 class="text-success fw-bold mb-4">
+            Referral Center
+        </h2>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6>Total Referrals</h6>
+
+                <h2 class="text-success">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6>Activated Referrals</h6>
+
+                <h2 class="text-primary">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6>Referral Earnings</h6>
+
+                <h2 class="text-warning">
+                    ₦0.00
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            Your Referral Link
+        </h4>
+
+        <div class="input-group mb-4">
+
+            <input
+                type="text"
+                class="form-control"
+                value="https://taskbright.com/register?ref=USERNAME"
+                readonly>
+
+            <button class="btn btn-success">
+                Copy
+            </button>
+
+        </div>
+
+        <div class="alert alert-info">
+
+            Earn <strong>₦100</strong> whenever someone registers using your referral link and successfully activates their account.
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Tasks - TaskBright{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold text-success mb-4">Manage Tasks</h2>
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-success">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Creator</th>
+                        <th>Task Type</th>
+                        <th>Title</th>
+                        <th>Workers</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>1</td>
+                        <td>Jimmy123</td>
+                        <td>Telegram Bot</td>
+                        <td>Join Telegram Channel</td>
+                        <td>8 / 20</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-primary btn-sm">
+                                View
+                            </button>
+
+                            <button class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

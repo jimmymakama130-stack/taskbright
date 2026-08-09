@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Reject Submission{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">Reject Task Submission</h3>
+
+            <p><strong>Worker:</strong> {{ submission.worker.username }}</p>
+
+            <p><strong>Task:</strong> {{ submission.task.title }}</p>
+
+            <p>
+                <a href="{{ url_for('static', filename='uploads/task_submissions/' + submission.screenshot) }}"
+                   target="_blank"
+                   class="btn btn-primary btn-sm">
+                    View Screenshot
+                </a>
+            </p>
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Rejection Reason
+                    </label>
+
+                    <textarea
+                        name="reason"
+                        class="form-control"
+                        rows="5"
+                        required></textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-danger">
+
+                    Reject Submission
+
+                </button>
+
+                <a
+                    href="{{ url_for('task_submissions', task_id=submission.task.id) }}"
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

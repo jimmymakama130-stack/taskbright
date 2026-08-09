@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block title %}Withdraw Funds{% endblock %}
+
+{% block content %}
+
+<div class="container py-3">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+
+        <div
+            class="d-inline-flex align-items-center justify-content-center bg-danger text-white rounded-circle shadow-sm"
+            style="width:70px;height:70px;font-size:32px;">
+            💸
+        </div>
+
+        <h2 class="fw-bold mt-3 mb-1">
+            Withdraw Funds
+        </h2>
+
+        <p class="text-muted mb-0">
+            Withdraw your available earnings securely.
+        </p>
+
+    </div>
+
+    <!-- Wallet Information -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-3">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="bg-success-subtle rounded-3 p-2 me-3">
+                            💰
+                        </div>
+
+                        <div>
+                            <small class="text-muted">
+                                Task Earnings
+                            </small>
+
+                            <h5 class="fw-bold mb-0">
+                                ₦{{ "%.2f"|format(current_user.task_earnings_balance or 0) }}
+                            </h5>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-3">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="bg-warning-subtle rounded-3 p-2 me-3">
+                            🤝
+                        </div>
+
+                        <div>
+                            <small class="text-muted">
+                                Referral Earnings
+                            </small>
+
+                            <h5 class="fw-bold mb-0">
+                                ₦{{ "%.2f"|format(current_user.referral_earnings_balance or 0) }}
+                            </h5>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Withdrawal Form -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="bg-danger text-white p-3">
+
+            <h5 class="fw-bold mb-0">
+                💸 New Withdrawal
+            </h5>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="alert alert-info border-0 small">
+                <strong>ℹ️ Withdrawal Rules</strong>
+                <br>
+                Task Earnings: minimum ₦350
+                <br>
+                Referral Earnings: minimum ₦300
+            </div>
+
+            <form method="POST">
+
+                <!-- Wallet -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Select Wallet
+                    </label>
+
+                    <select
+                        name="wallet"
+                        class="form-select"
+                        required>
+
+                        <option value="">
+                            Choose Wallet
+                        </option>
+
+                        <option value="Task">
+                            💰 Task Earnings Wallet
+                        </option>
+
+                        <option value="Referral">
+                            🤝 Referral Earnings Wallet
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Amount -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Amount
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text fw-bold">
+                            ₦
+                        </span>
+
+                        <input
+                            type="number"
+                            name="amount"
+                            class="form-control"
+                            min="300"
+                            step="1"
+                            placeholder="Enter withdrawal amount"
+                            required>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Minimum depends on the wallet selected.
+                    </small>
+
+                </div>
+
+                <!-- Bank -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        🏦 Bank / Payment Service
+                    </label>
+
+                    <input
+                        type="text"
+                        name="bank"
+                        class="form-control"
+                        placeholder="e.g. PalmPay, Opay, Access Bank"
+                        required>
+
+                </div>
+
+                <!-- Account Name -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        👤 Account Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="account_name"
+                        class="form-control"
+                        placeholder="Enter account name"
+                        required>
+
+                </div>
+
+                <!-- Account Number -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        🔢 Account Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="account_number"
+                        class="form-control"
+                        maxlength="10"
+                        inputmode="numeric"
+                        placeholder="Enter 10-digit account number"
+                        required>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-danger w-100 py-3 fw-bold shadow-sm">
+
+                    💸 Submit Withdrawal Request
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Withdrawal History -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-3">
+
+                <span class="fs-4 me-2">
+                    📋
+                </span>
+
+                <div>
+                    <h5 class="fw-bold mb-0">
+                        Withdrawal History
+                    </h5>
+
+                    <small class="text-muted">
+                        Your previous withdrawal requests
+                    </small>
+                </div>
+
+            </div>
+
+            {% if withdrawals %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Wallet</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for withdrawal in withdrawals %}
+
+                        <tr>
+
+                            <td class="fw-semibold">
+                                {% if withdrawal.wallet == "Task" %}
+                                    💰 Task
+                                {% else %}
+                                    🤝 Referral
+                                {% endif %}
+                            </td>
+
+                            <td class="fw-bold">
+                                ₦{{ "%.2f"|format(withdrawal.amount) }}
+                            </td>
+
+                            <td>
+
+                                {% if withdrawal.status == "Pending" %}
+
+                                    <span class="badge rounded-pill bg-warning text-dark">
+                                        ⏳ Pending
+                                    </span>
+
+                                {% elif withdrawal.status == "Approved" %}
+
+                                    <span class="badge rounded-pill bg-success">
+                                        ✓ Approved
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge rounded-pill bg-danger">
+                                        ✕ Rejected
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td class="small text-muted">
+                                {{ withdrawal.created_at.strftime("%d %b %Y %I:%M %p") }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="text-center py-5">
+
+                    <div style="font-size:50px;">
+                        💸
+                    </div>
+
+                    <h6 class="fw-bold mt-3">
+                        No Withdrawals Yet
+                    </h6>
+
+                    <p class="text-muted mb-0">
+                        Your withdrawal history will appear here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Statistics - TaskBright{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold text-success mb-4">Website Statistics</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Total Users</h6>
+                <h2 class="text-success">0</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Active Tasks</h6>
+                <h2 class="text-primary">0</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Total Deposits</h6>
+                <h2 class="text-warning">₦0.00</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Website Earnings</h6>
+                <h2 class="text-danger">₦0.00</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">Platform Overview</h4>
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Total Activated Users</th>
+                <td>0</td>
+            </tr>
+
+            <tr>
+                <th>Total Pending Activations</th>
+                <td>0</td>
+            </tr>
+
+            <tr>
+                <th>Total Completed Tasks</th>
+                <td>0</td>
+            </tr>
+
+            <tr>
+                <th>Total Referral Rewards Paid</th>
+                <td>₦0.00</td>
+            </tr>
+
+            <tr>
+                <th>Total Withdrawal Requests</th>
+                <td>0</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

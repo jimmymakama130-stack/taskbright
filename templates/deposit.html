@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}Deposit Funds{% endblock %}
+
+{% block content %}
+
+<div class="container py-3">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle shadow-sm"
+             style="width:70px;height:70px;font-size:32px;">
+            💰
+        </div>
+
+        <h2 class="fw-bold mt-3 mb-1">Deposit Funds</h2>
+
+        <p class="text-muted mb-0">
+            Fund your Deposit Wallet securely.
+        </p>
+    </div>
+
+    <!-- Payment Details -->
+    <div class="card border-0 shadow-sm mb-4 overflow-hidden">
+
+        <div class="bg-success text-white p-3">
+            <h5 class="fw-bold mb-0">💳 Payment Details</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="alert alert-success border-0 mb-3">
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Payment Method</span>
+                    <strong>PalmPay</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Account Name</span>
+                    <strong>Laraba Elisha</strong>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <span>Account Number</span>
+                    <strong>9034960760</strong>
+                </div>
+
+            </div>
+
+            <div class="alert alert-warning border-0 mb-0">
+                <strong>⚠️ Important</strong>
+
+                <p class="mb-0 mt-1 small">
+                    Make your payment first, then enter the exact amount
+                    and the account details you used below.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Deposit Form -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-success-subtle rounded-3 p-2 me-3">
+                    📤
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-0">Submit Deposit</h5>
+                    <small class="text-muted">
+                        Minimum deposit: ₦200
+                    </small>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <!-- Amount -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Amount Paid
+                    </label>
+
+                    <div class="input-group">
+                        <span class="input-group-text fw-bold">₦</span>
+
+                        <input
+                            type="number"
+                            name="amount"
+                            step="0.01"
+                            min="200"
+                            class="form-control"
+                            placeholder="Enter amount paid"
+                            required>
+                    </div>
+
+                    <small class="text-danger">
+                        Minimum deposit: ₦200
+                    </small>
+
+                </div>
+
+                <!-- Bank -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        🏦 Bank / Payment Service Used
+                    </label>
+
+                    <input
+                        type="text"
+                        name="payment_bank_name"
+                        class="form-control"
+                        placeholder="e.g. PalmPay, Opay, Moniepoint"
+                        required>
+
+                    <small class="text-muted">
+                        Enter the bank or payment service you used to send the money.
+                    </small>
+
+                </div>
+
+                <!-- Account Name -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        👤 Account Name Used
+                    </label>
+
+                    <input
+                        type="text"
+                        name="payment_account_name"
+                        class="form-control"
+                        placeholder="Enter the exact name on the account"
+                        required>
+
+                    <small class="text-muted">
+                        This helps the admin verify your payment.
+                    </small>
+
+                </div>
+
+                <!-- Screenshot -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        📸 Payment Screenshot
+                    </label>
+
+                    <input
+                        type="file"
+                        name="screenshot"
+                        class="form-control"
+                        accept=".png,.jpg,.jpeg,.webp"
+                        required>
+
+                    <small class="text-muted">
+                        Upload a clear screenshot showing your payment.
+                    </small>
+
+                </div>
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    class="btn btn-success w-100 py-3 fw-bold shadow-sm">
+
+                    📤 Submit Deposit
+
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Deposit History -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="fs-4 me-2">📋</span>
+
+                <div>
+                    <h5 class="fw-bold mb-0">Deposit History</h5>
+                    <small class="text-muted">
+                        Your recent deposits
+                    </small>
+                </div>
+            </div>
+
+            {% if deposits %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for deposit in deposits %}
+
+                        <tr>
+
+                            <td class="fw-bold">
+                                ₦{{ "%.2f"|format(deposit.amount) }}
+                            </td>
+
+                            <td>
+
+                                {% if deposit.status == "Approved" %}
+
+                                    <span class="badge rounded-pill bg-success">
+                                        ✓ Approved
+                                    </span>
+
+                                {% elif deposit.status == "Rejected" %}
+
+                                    <span class="badge rounded-pill bg-danger">
+                                        ✕ Rejected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge rounded-pill bg-warning text-dark">
+                                        ⏳ Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td class="small text-muted">
+                                {{ deposit.created_at.strftime("%d %b %Y, %I:%M %p") }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="text-center py-5">
+
+                    <div style="font-size:50px;">📭</div>
+
+                    <h6 class="fw-bold mt-3">
+                        No Deposits Yet
+                    </h6>
+
+                    <p class="text-muted mb-0">
+                        Your deposit history will appear here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
