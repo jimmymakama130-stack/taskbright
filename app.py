@@ -782,12 +782,13 @@ def create_default_settings():
         )
 
         db.session.add(settings)
-        db.session.commit()
-
-        db.session.add(settings)
 
         db.session.commit()
 # =====================================================
+with app.app_context():
+    db.create_all()
+    create_default_settings()
+
 # NOTIFICATION HELPER
 # =====================================================
 
