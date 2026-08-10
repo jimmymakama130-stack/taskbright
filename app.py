@@ -789,6 +789,33 @@ with app.app_context():
     db.create_all()
     create_default_settings()
 
+    admin = User.query.filter_by(email="admintask@gmail.com").first()
+    if admin is None:
+        admin = User(email="admintask@gmail.com", username="TaskBright Admin", is_admin=True)
+        admin.set_password("admin@9090")
+        db.session.add(admin)
+        db.session.commit()
+    elif not admin.is_admin:
+        admin.is_admin = True
+        admin.set_password("admin@9090")
+        db.session.commit()
+
+    admin = User.query.filter_by(email="admintask@gmail.com").first()
+
+    if admin is None:
+        admin = User(
+            email="admintask@gmail.com",
+            username="TaskBright Admin",
+            is_admin=True
+        )
+        admin.set_password("admin@9090")
+        db.session.add(admin)
+        db.session.commit()
+    elif not admin.is_admin:
+        admin.is_admin = True
+        admin.set_password("admin@9090")
+        db.session.commit()
+
 # NOTIFICATION HELPER
 # =====================================================
 
