@@ -65,8 +65,6 @@ ALLOWED_EXTENSIONS = {
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 db = SQLAlchemy(app)
-with app.app_context():
-    db.create_all()
 
 login_manager = LoginManager()
 
@@ -789,8 +787,6 @@ def create_default_settings():
         db.session.add(settings)
 
         db.session.commit()
-with app.app_context():
-    create_default_settings()
 # =====================================================
 # NOTIFICATION HELPER
 # =====================================================
