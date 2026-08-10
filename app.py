@@ -28,6 +28,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"), override=True)
 
 app = Flask(__name__)
+os.makedirs(os.path.join(BASE_DIR, "instance"), exist_ok=True)
 
 app.config["SECRET_KEY"] = os.getenv(
     "SECRET_KEY",
