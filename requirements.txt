@@ -8,3 +8,5 @@ gunicorn
 Pillow
 email_validator
 APScheduler
+pg8000
+
