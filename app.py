@@ -1964,10 +1964,10 @@ def withdraw():
 
         if wallet == "Task":
 
-            if amount < 250 or amount > 2000:
+            if amount < 350 or amount > 3000:
 
                 flash(
-                    "Task wallet withdrawal must be between ₦250 and ₦2,000.",
+                    "Task wallet withdrawal must be between ₦350 and ₦3,000.",
                     "danger"
                 )
 
@@ -1984,10 +1984,10 @@ def withdraw():
 
         elif wallet == "Referral":
 
-            if amount < 500 or amount > 2500:
+            if amount < 300 or amount > 5000:
 
                 flash(
-                    "Referral wallet withdrawal must be between ₦500 and ₦2,500.",
+                    "Referral wallet withdrawal must be between ₦300 and ₦5,000.",
                     "danger"
                 )
 
