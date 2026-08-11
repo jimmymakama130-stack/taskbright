@@ -1178,7 +1178,13 @@ def activate():
             message=f"Your account has been activated successfully. ₦{activation_fee:,.0f} was deducted from your Deposit Balance."
         )
 
-        db.session.commit()
+        try:
+            db.session.commit()
+        except Exception as e:
+            db.session.rollback()
+            app.logger.exception("ACTIVATION ERROR")
+            flash("Activation failed. Please try again.", "danger")
+            return redirect(url_for("activate"))
 
         flash(
             f"Account activated successfully! ₦{activation_fee:,.0f} has been deducted from your Deposit Balance.",
