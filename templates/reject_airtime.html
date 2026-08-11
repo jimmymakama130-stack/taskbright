@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reject Airtime - TaskBright</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            background: #b42318;
+            color: white;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: #075c3a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>❌ Reject Airtime Request</h2>
+
+    <p>
+        <strong>Network:</strong> {{ purchase.network }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong> {{ purchase.phone }}
+    </p>
+
+    <p>
+        <strong>Amount:</strong> ₦{{ "%.2f"|format(purchase.amount) }}
+    </p>
+
+    <form method="POST">
+
+        <label>
+            Rejection reason
+        </label>
+
+        <textarea
+            name="reason"
+            placeholder="Enter reason for rejection..."
+            required
+        ></textarea>
+
+        <button type="submit">
+            Reject Request
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('admin_airtime') }}">
+        ← Back to Airtime Purchases
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -853,6 +853,71 @@ def add_transaction(
     )
 
     db.session.add(transaction)
+class AirtimePurchase(db.Model):
+    __tablename__ = "airtime_purchases"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    phone = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    network = db.Column(
+        db.String(30),
+        nullable=False
+    )
+
+    amount = db.Column(
+        db.Float,
+        nullable=False
+    )
+
+    service_fee = db.Column(
+        db.Float,
+        default=0
+    )
+
+    total_amount = db.Column(
+        db.Float,
+        default=0
+    )
+
+    wallet = db.Column(
+        db.String(30),
+        nullable=False
+    )
+
+    status = db.Column(
+        db.String(20),
+        default="Pending"
+    )
+
+    rejection_reason = db.Column(
+        db.Text
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
+
+    approved_at = db.Column(
+        db.DateTime
+    )
+
+    user = db.relationship(
+        "User",
+        backref="airtime_purchases"
+    )
+
+
 @app.route("/notifications")
 @login_required
 def notifications():
@@ -1045,6 +1110,195 @@ def logout():
 # USER DASHBOARD
 # =====================================================
 
+@app.route("/games/spin", methods=["GET", "POST"])
+@login_required
+def spin_game():
+
+    entry_fee = 35
+
+    if request.method == "POST":
+
+        wallet = request.form.get("wallet")
+
+        if wallet not in ("task", "referral"):
+            flash("Please select a valid wallet.", "danger")
+            return redirect(url_for("spin_game"))
+
+        if wallet == "task":
+            balance = float(current_user.task_balance or 0)
+        else:
+            balance = float(current_user.referral_balance or 0)
+
+        if balance < entry_fee:
+            flash(
+                f"Insufficient balance. You need ₦{entry_fee:,.0f} in the selected wallet.",
+                "danger"
+            )
+            return redirect(url_for("spin_game"))
+
+        # Fixed, disclosed prize distribution
+        prizes = [
+            (10, 40),
+            (20, 25),
+            (30, 15),
+            (50, 12),
+            (100, 8)
+        ]
+
+        import random
+
+        prize = random.choices(
+            [p[0] for p in prizes],
+            weights=[p[1] for p in prizes],
+            k=1
+        )[0]
+
+        # Deduct entry fee from selected wallet
+        if wallet == "task":
+            current_user.task_balance = balance - entry_fee
+            current_user.task_balance += prize
+            wallet_name = "Task Earnings"
+        else:
+            current_user.referral_balance = balance - entry_fee
+            current_user.referral_balance += prize
+            wallet_name = "Referral Earnings"
+
+        # Record entry
+        add_transaction(
+            user_id=current_user.id,
+            transaction_type="Spin Entry",
+            wallet=wallet_name,
+            amount=-entry_fee,
+            description="Spin & Win entry fee"
+        )
+
+        # Record prize
+        add_transaction(
+            user_id=current_user.id,
+            transaction_type="Spin Prize",
+            wallet=wallet_name,
+            amount=prize,
+            description=f"Spin & Win prize: ₦{prize:,.0f}"
+        )
+
+        db.session.commit()
+
+        flash(
+            f"🎉 You won ₦{prize:,.0f}!",
+            "success"
+        )
+
+        return redirect(url_for("spin_game"))
+
+    return render_template(
+        "spin.html",
+        entry_fee=entry_fee
+    )
+
+@app.route("/games/scratch")
+@login_required
+def scratch_game():
+    return render_template("scratch.html")
+
+@app.route("/games")
+@login_required
+def games():
+    return render_template("games.html")
+
+@app.route("/airtime", methods=["GET", "POST"])
+@login_required
+def airtime():
+
+    if request.method == "POST":
+
+        network = request.form.get("network", "").strip()
+        phone = request.form.get("phone", "").strip()
+        wallet = request.form.get("wallet", "").strip()
+
+        try:
+            amount = float(request.form.get("amount", 0))
+        except (TypeError, ValueError):
+            amount = 0
+
+        if network not in ("MTN", "Airtel", "Glo", "9mobile"):
+            flash("Please select a valid network.", "danger")
+            return redirect(url_for("airtime"))
+
+        if not phone.isdigit() or len(phone) != 11:
+            flash("Please enter a valid 11-digit phone number.", "danger")
+            return redirect(url_for("airtime"))
+
+        if amount < 100:
+            flash("Minimum airtime purchase is ₦100.", "danger")
+            return redirect(url_for("airtime"))
+
+        if wallet not in ("deposit", "task", "referral"):
+            flash("Please select a valid payment wallet.", "danger")
+            return redirect(url_for("airtime"))
+
+        # Only completed/approved purchases count toward the fee rule.
+        successful_purchases = AirtimePurchase.query.filter(
+            AirtimePurchase.user_id == current_user.id,
+            AirtimePurchase.status.in_(["Successful", "Approved"])
+        ).count()
+
+        if successful_purchases == 0:
+            service_fee = 0
+        else:
+            import math
+            service_fee = math.ceil(amount / 100) * 10
+
+        total_amount = amount + service_fee
+
+        # Check the selected wallet before creating the request.
+        if wallet == "deposit":
+            available_balance = float(current_user.deposit_balance or 0)
+        elif wallet == "task":
+            available_balance = float(current_user.task_balance or 0)
+        else:
+            available_balance = float(current_user.referral_balance or 0)
+
+        if available_balance < total_amount:
+            flash(
+                f"❌ Insufficient balance. Your selected wallet has "
+                f"₦{available_balance:,.2f}, but you need "
+                f"₦{total_amount:,.2f}.",
+                "danger"
+            )
+            return redirect(url_for("airtime"))
+
+        purchase = AirtimePurchase(
+            user_id=current_user.id,
+            phone=phone,
+            network=network,
+            amount=amount,
+            service_fee=service_fee,
+            total_amount=total_amount,
+            wallet=wallet,
+            status="Pending"
+        )
+
+        db.session.add(purchase)
+        db.session.commit()
+
+        flash(
+            "Airtime request submitted successfully. Status: Pending.",
+            "success"
+        )
+
+        return redirect(url_for("airtime"))
+
+    airtime_history = AirtimePurchase.query.filter_by(
+        user_id=current_user.id
+    ).order_by(
+        AirtimePurchase.created_at.desc()
+    ).all()
+
+    return render_template(
+        "airtime.html",
+        airtime_history=airtime_history
+    )
+
 @app.route("/dashboard")
 @login_required
 def dashboard():
@@ -1153,45 +1407,83 @@ def activate():
     activation_fee = settings.activation_fee if settings else 300
 
     if request.method == "POST":
+        try:
+            # Make sure the activation fee is valid
+            activation_fee = float(activation_fee)
 
-        if current_user.deposit_balance < activation_fee:
+            # Check the CURRENT logged-in user's balance
+            if (current_user.deposit_balance or 0) < activation_fee:
+                flash(
+                    f"Insufficient Deposit Balance. You need ₦{activation_fee:,.0f} to activate your account.",
+                    "danger"
+                )
+                return redirect(url_for("activate"))
+
+            # Deduct activation fee
+            current_user.deposit_balance = (
+                float(current_user.deposit_balance) - activation_fee
+            )
+
+            # Activate CURRENT logged-in user
+            current_user.is_active_account = True
+
+            # Add ₦100 activation bonus to Task Earnings
+            activation_bonus = 100
+            current_user.task_balance = (
+                float(current_user.task_balance or 0) + activation_bonus
+            )
+
+            # Record activation bonus transaction
+            add_transaction(
+                user_id=current_user.id,
+                transaction_type="Activation Bonus",
+                wallet="Task Earnings",
+                amount=activation_bonus,
+                description="₦100 activation bonus"
+            )
+
+            # Record transaction
+            add_transaction(
+                user_id=current_user.id,
+                transaction_type="Account Activation",
+                wallet="Deposit Wallet",
+                amount=-activation_fee,
+                description="Account activation fee"
+            )
+
+            # Add notification
+            add_notification(
+                user_id=current_user.id,
+                title="Account Activated",
+                message=(
+                    f"Your account has been activated successfully. "
+                    f"₦{activation_fee:,.0f} was deducted from your Deposit Balance. "
+                    f"₦100 activation bonus was added to your Task Earnings."
+                )
+            )
+
+            # Save everything together
+            db.session.commit()
+
             flash(
-                f"Insufficient Deposit Balance. You need ₦{activation_fee:,.0f} to activate your account.",
+                f"Account activated successfully! "
+                f"₦{activation_fee:,.0f} has been deducted from your Deposit Balance "
+                f"and ₦100 has been added to your Task Earnings.",
+                "success"
+            )
+
+            return redirect(url_for("dashboard"))
+
+        except Exception as e:
+            db.session.rollback()
+            print("ACTIVATION ERROR:", repr(e))
+            app.logger.exception("ACTIVATION ERROR")
+
+            flash(
+                "Activation failed. Please try again.",
                 "danger"
             )
             return redirect(url_for("activate"))
-
-        current_user.deposit_balance -= activation_fee
-        current_user.is_active_account = True
-
-        add_transaction(
-            user_id=current_user.id,
-            transaction_type="Account Activation",
-            wallet="Deposit Wallet",
-            amount=activation_fee,
-            description="Account activation fee"
-        )
-
-        add_notification(
-            user_id=current_user.id,
-            title="Account Activated",
-            message=f"Your account has been activated successfully. ₦{activation_fee:,.0f} was deducted from your Deposit Balance."
-        )
-
-        try:
-            db.session.commit()
-        except Exception as e:
-            db.session.rollback()
-            app.logger.exception("ACTIVATION ERROR")
-            flash("Activation failed. Please try again.", "danger")
-            return redirect(url_for("activate"))
-
-        flash(
-            f"Account activated successfully! ₦{activation_fee:,.0f} has been deducted from your Deposit Balance.",
-            "success"
-        )
-
-        return redirect(url_for("dashboard"))
 
     return render_template(
         "activate.html",
@@ -1992,6 +2284,149 @@ def admin_withdrawals():
         "admin_withdrawals.html",
         withdrawals=withdrawals
     )
+
+@app.route("/admin/airtime")
+@login_required
+def admin_airtime():
+
+    if not current_user.is_admin:
+        abort(403)
+
+    purchases = AirtimePurchase.query.order_by(
+        AirtimePurchase.created_at.desc()
+    ).all()
+
+    return render_template(
+        "admin_airtime.html",
+        purchases=purchases
+    )
+
+
+@app.route("/admin/airtime/<int:purchase_id>/approve")
+@login_required
+def approve_airtime(purchase_id):
+
+    if not current_user.is_admin:
+        abort(403)
+
+    purchase = AirtimePurchase.query.get_or_404(purchase_id)
+
+    if purchase.status != "Pending":
+        flash("This airtime request has already been processed.", "warning")
+        return redirect(url_for("admin_airtime"))
+
+    user = purchase.user
+    total = float(purchase.total_amount or purchase.amount)
+
+    if purchase.wallet == "deposit":
+        balance = float(user.deposit_balance or 0)
+
+        if balance < total:
+            flash("User has insufficient Deposit Balance.", "danger")
+            return redirect(url_for("admin_airtime"))
+
+        user.deposit_balance = balance - total
+        wallet_name = "Deposit Wallet"
+
+    elif purchase.wallet == "task":
+        balance = float(user.task_balance or 0)
+
+        if balance < total:
+            flash("User has insufficient Task Earnings balance.", "danger")
+            return redirect(url_for("admin_airtime"))
+
+        user.task_balance = balance - total
+        wallet_name = "Task Earnings"
+
+    elif purchase.wallet == "referral":
+        balance = float(user.referral_balance or 0)
+
+        if balance < total:
+            flash("User has insufficient Referral Earnings balance.", "danger")
+            return redirect(url_for("admin_airtime"))
+
+        user.referral_balance = balance - total
+        wallet_name = "Referral Earnings"
+
+    else:
+        flash("Invalid payment wallet.", "danger")
+        return redirect(url_for("admin_airtime"))
+
+    purchase.status = "Approved"
+    purchase.approved_at = datetime.utcnow()
+
+    add_transaction(
+        user_id=user.id,
+        transaction_type="Airtime Purchase",
+        wallet=wallet_name,
+        amount=-total,
+        description=(
+            f"{purchase.network} airtime ₦{purchase.amount:,.2f} "
+            f"for {purchase.phone}; service fee ₦{purchase.service_fee or 0:,.2f}"
+        )
+    )
+
+    db.session.commit()
+
+    add_notification(
+        user_id=user.id,
+        title="Airtime Purchase Approved",
+        message=(
+            f"Your {purchase.network} airtime request of "
+            f"₦{purchase.amount:,.2f} was approved. "
+            f"Total charged: ₦{total:,.2f}."
+        )
+    )
+
+    flash("Airtime purchase approved successfully.", "success")
+    return redirect(url_for("admin_airtime"))
+
+
+@app.route("/admin/airtime/<int:purchase_id>/reject", methods=["GET", "POST"])
+@login_required
+def reject_airtime(purchase_id):
+
+    if not current_user.is_admin:
+        abort(403)
+
+    purchase = AirtimePurchase.query.get_or_404(purchase_id)
+
+    if purchase.status != "Pending":
+        flash("This airtime request has already been processed.", "warning")
+        return redirect(url_for("admin_airtime"))
+
+    if request.method == "POST":
+        reason = request.form.get("reason", "").strip()
+
+        if not reason:
+            flash("A rejection reason is required.", "danger")
+            return redirect(
+                url_for("reject_airtime", purchase_id=purchase.id)
+            )
+
+        purchase.status = "Rejected"
+        purchase.rejection_reason = reason
+
+        db.session.commit()
+
+        add_notification(
+            user_id=purchase.user_id,
+            title="Airtime Purchase Rejected",
+            message=(
+                f"Your {purchase.network} airtime request of "
+                f"₦{purchase.amount:,.2f} was rejected.\n\n"
+                f"Reason: {reason}"
+            )
+        )
+
+        flash("Airtime request rejected successfully.", "success")
+        return redirect(url_for("admin_airtime"))
+
+    return render_template(
+        "reject_airtime.html",
+        purchase=purchase
+    )
+
 
 @app.route("/admin/withdrawal/<int:withdrawal_id>/approve")
 @login_required

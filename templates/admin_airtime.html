@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtime Purchases - TaskBright</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #17251d;
+        }
+
+        .header {
+            background: #075c3a;
+            color: white;
+            padding: 20px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 16px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e5ebe7;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #eef5f1;
+        }
+
+        .pending {
+            color: #a66a00;
+            font-weight: bold;
+        }
+
+        .successful {
+            color: #087443;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #b42318;
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            background: #075c3a;
+            margin-right: 5px;
+        }
+
+        .reject {
+            background: #b42318;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <a href="{{ url_for('dashboard') }}">← Dashboard</a>
+    <h1>📱 Airtime Purchases</h1>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Phone</th>
+                    <th>Network</th>
+                    <th>Airtime</th>
+                    <th>Fee</th>
+                    <th>Total</th>
+                    <th>Wallet</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for purchase in purchases %}
+                <tr>
+                    <td>{{ purchase.user.username }}</td>
+                    <td>{{ purchase.phone }}</td>
+                    <td>{{ purchase.network }}</td>
+                    <td>₦{{ "%.2f"|format(purchase.amount) }}</td>
+                    <td>₦{{ "%.2f"|format(purchase.service_fee or 0) }}</td>
+                    <td>₦{{ "%.2f"|format(purchase.total_amount or purchase.amount) }}</td>
+                    <td>{{ purchase.wallet }}</td>
+
+                    <td class="{{ purchase.status|lower }}">
+                        {{ purchase.status }}
+                    </td>
+
+                    <td>
+                        {% if purchase.status == "Pending" %}
+                            <a
+                                class="button"
+                                href="{{ url_for('approve_airtime', purchase_id=purchase.id) }}"
+                            >
+                                Approve
+                            </a>
+
+                            <a
+                                class="button reject"
+                                href="{{ url_for('reject_airtime', purchase_id=purchase.id) }}"
+                            >
+                                Reject
+                            </a>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+
+            {% else %}
+                <tr>
+                    <td colspan="9">
+                        No airtime purchases yet.
+                    </td>
+                </tr>
+            {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
